@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://restoran-knin-novisad.rs/sitemap.xml
