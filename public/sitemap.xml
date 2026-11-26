@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://restoran-knin-novisad.rs/</loc>
-    <lastmod>2026-10-15</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>1.0</priority>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/og-share.jpg</image:loc></image:image>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/lamb-platter-h.webp</image:loc></image:image>
@@ -32,12 +32,19 @@
   </url>
   <url>
     <loc>https://restoran-knin-novisad.rs/proslave/</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-11-26</lastmod>
     <priority>0.8</priority>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/gal-sala-kupola.webp</image:loc></image:image>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/gal-mala-sala.webp</image:loc></image:image>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/proslave-sto.webp</image:loc></image:image>
     <image:image><image:loc>https://restoran-knin-novisad.rs/assets/terasa-5.webp</image:loc></image:image>
+      <video:video>
+      <video:thumbnail_loc>https://restoran-knin-novisad.rs/assets/setnja-16x9.webp</video:thumbnail_loc>
+      <video:title>Šetnja kroz restoran Knin – sala za proslave u Novom Sadu</video:title>
+      <video:description>Video šetnja kroz restoran Knin u Novom Sadu: ulaz, velika sala pod kupolom za proslave do 130 gostiju i letnja bašta.</video:description>
+      <video:content_loc>https://restoran-knin-novisad.rs/assets/setnja-16x9.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+    </video:video>
   </url>
   <url>
     <loc>https://restoran-knin-novisad.rs/assets/jelovnik-restoran-knin.pdf</loc>
