@@ -248,7 +248,7 @@ a:hover{color:var(--color-accent-600)}
     <p style="margin:0;font-family:var(--font-heading);font-size:clamp(20px,2.2vw,26px);line-height:1.4;color:var(--color-neutral-200);text-wrap:balance">{{ t.walkP }}</p>
   </div>
   <div ref="{{ walkVidRef }}" class="knin-walk" role="img" aria-label="{{ t.walkKicker }}"></div>
-  <p style="margin:18px 0 0;text-align:center"><a href="#tura" style="color:var(--color-accent-200);font-size:15px;letter-spacing:.04em">{{ t.tourStart }} →</a></p>
+  <p style="margin:18px 0 0;text-align:center"><a href="https://knin.360.rs/" target="_blank" rel="noopener" style="color:var(--color-accent-200);font-size:15px;letter-spacing:.04em">{{ t.tourStart }} →</a></p>
 </section>
 
 
@@ -432,34 +432,6 @@ a:hover{color:var(--color-accent-600)}
   </div>
 </section>
 
-<section id="tura" data-screen-label="02 360° tura" style="scroll-margin-top:130px;position:relative;background:color-mix(in srgb,var(--color-neutral-900) 72%,black);color:var(--color-neutral-100);overflow:hidden">
-  <div style="position:relative;height:clamp(480px,78vh,820px)">
-    <sc-if value="{{ tourIdle }}" hint-placeholder-val="{{ true }}">
-      <div style="position:absolute;inset:0;overflow:hidden">{{ panorama }}</div>
-      <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--color-neutral-900) 35%,transparent) 0%,color-mix(in srgb,var(--color-neutral-900) 85%,black) 100%)"></div>
-      <div style="position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 clamp(20px,5vw,72px)">
-        <div style="position:relative;width:132px;height:132px;display:grid;place-items:center;margin-bottom:28px">
-          <div style="position:absolute;inset:0">{{ ring }}</div>
-          <span style="font-family:var(--font-heading);font-size:40px;line-height:1;font-feature-settings:'tnum';color:var(--color-accent-200)">360°</span>
-        </div>
-        <p style="margin:0 0 16px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent-300)">{{ t.tourKicker }}</p>
-        <h2 style="font-family:var(--font-heading);font-weight:400;font-size:var(--text-h2);line-height:1;letter-spacing:-.02em;margin:0 0 20px;max-width:14ch;text-wrap:balance">{{ t.tourTitle }}</h2>
-        <p style="margin:0 0 36px;max-width:48ch;font-size:17px;line-height:1.65;color:var(--color-neutral-200)">{{ t.tourP }}</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-          <button onClick="{{ startTour }}" class="btn btn-primary" style="min-height:52px;padding:14px 28px;font-size:18px;white-space:nowrap;color:var(--color-accent-200);border-color:var(--color-accent-400);background:color-mix(in srgb,var(--color-accent) 16%,transparent)">{{ t.tourStart }}</button>
-          <a href="https://knin.360.rs/" target="_blank" rel="noopener" class="btn btn-secondary" style="min-height:52px;padding:14px 24px;font-size:18px;white-space:nowrap;color:var(--color-neutral-100);border-color:color-mix(in srgb,var(--color-neutral-100) 40%,transparent)">{{ t.tourNew }} ↗</a>
-        </div>
-      </div>
-    </sc-if>
-    <sc-if value="{{ tourLive }}" hint-placeholder-val="{{ false }}">
-      <div style="position:absolute;inset:0">{{ tourFrame }}</div>
-      <div style="position:absolute;top:16px;right:16px;display:flex;gap:8px">
-        <a href="https://knin.360.rs/" target="_blank" rel="noopener" class="btn btn-secondary" style="min-height:44px;color:var(--color-neutral-100);border-color:color-mix(in srgb,var(--color-neutral-100) 40%,transparent);background:color-mix(in srgb,var(--color-neutral-900) 70%,transparent)">↗</a>
-        <button onClick="{{ stopTour }}" class="btn btn-secondary" style="min-height:44px;white-space:nowrap;color:var(--color-neutral-100);border-color:color-mix(in srgb,var(--color-neutral-100) 40%,transparent);background:color-mix(in srgb,var(--color-neutral-900) 70%,transparent)">✕ {{ t.tourClose }}</button>
-      </div>
-    </sc-if>
-  </div>
-</section>
 
 <section id="utisci" data-screen-label="Utisci gostiju" style="scroll-margin-top:130px;position:relative;overflow:hidden;color:var(--color-neutral-100);background:color-mix(in srgb,var(--color-neutral-900) 72%,black)">
   <img src="assets/interior-brick-dome.webp" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15) brightness(.6)">
