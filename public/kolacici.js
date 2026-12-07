@@ -28,6 +28,7 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
     document.head.appendChild(s);
+    menuPageView();
   }
 
   // Briše GA kolačiće ako posetilac kasnije odbije.
@@ -91,6 +92,45 @@
 
   window.kninKolacici = show;
   addEventListener('hashchange', function () { if (location.hash === '#kolacici') show(); });
+
+  // GA4 konverzioni događaji (šalju se SAMO ako je posetilac prihvatio kolačiće).
+  // Ovo meri KLIK (nameru), ne potvrđen poziv, rezervaciju ili porudžbinu.
+  function track(name, params) {
+    if (!loaded || typeof window.gtag !== 'function') return;
+    params = params || {};
+    params.page_path = location.pathname;
+    window.gtag('event', name, params);
+  }
+  function where(el) {
+    var z = el.closest('header,footer,nav,[data-sticky],.cta,.price,.faq,main');
+    return z ? (z.getAttribute('data-sticky') !== null ? 'sticky' : (z.className && typeof z.className === 'string' ? z.className.split(' ')[0] : '') || z.tagName.toLowerCase()) : 'page';
+  }
+  if (!window.__kninEvents) {
+    window.__kninEvents = true;
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) return;
+      var h = a.getAttribute('href') || '';
+      var loc = where(a);
+      if (/^tel:/i.test(h)) {
+        var num = h.replace(/^tel:/i, '');
+        track('click_to_call', { phone_number: num, phone_line: /63536112/.test(num) ? 'mobilni_viber_whatsapp' : 'fiksni', link_location: loc });
+      } else if (/google\.[^/]+\/maps/i.test(h) && /dir\/|search\/|destination=|query=/i.test(h)) {
+        track('directions_click', { link_location: loc });
+      } else if (/\.pdf(\?|#|$)/i.test(h) && /jelovnik/i.test(h)) {
+        track('menu_view', { menu_format: 'pdf', link_location: loc });
+      } else if (/instagram\.com|facebook\.com|tiktok\.com/i.test(h)) {
+        track('social_media_click', { social_network: (h.match(/instagram|facebook|tiktok/i) || [''])[0].toLowerCase(), link_location: loc });
+      } else if (/^mailto:/i.test(h)) {
+        track('email_click', { link_location: loc });
+      } else if (/viber:|wa\.me|whatsapp/i.test(h)) {
+        track('click_to_message', { link_location: loc });
+      }
+    }, true);
+  }
+  function menuPageView() {
+    if (/^\/jelovnik\/?$/.test(location.pathname)) track('menu_view', { menu_format: 'html' });
+  }
 
   function init() {
     var c = get();
