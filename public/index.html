@@ -1057,7 +1057,7 @@ const HERO_SLIDES = [
 
 class Component extends DCLogic {
   saveData = typeof navigator !== 'undefined' && navigator.connection && navigator.connection.saveData;
-  state = { slide: 0, lang: null, scrolled: false, mobile: false, menuOpen: false, cat: 'raznja', mode: 'food', q: '', onlySpecial: false, lb: -1, errors: {}, sent: false, occ: 0, c1: 0, c2: 0, tick: 0 };
+  state = { slide: 0, lang: (function () { try { var q = new URLSearchParams(location.search).get('lang'); if (/^(sr|en|ru)$/.test(q)) { document.documentElement.lang = q; return q; } } catch (e) {} return null; })(), scrolled: false, mobile: false, menuOpen: false, cat: 'raznja', mode: 'food', q: '', onlySpecial: false, lb: -1, errors: {}, sent: false, occ: 0, c1: 0, c2: 0, tick: 0 };
   canvasRef = React.createRef();
   statsRef = React.createRef();
   svRef = React.createRef();
