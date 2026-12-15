@@ -218,8 +218,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg) close(); });
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
     if (seen()) showPill();
-    else if (document.readyState === 'complete') setTimeout(open, 1500);
-    else window.addEventListener('load', function () { setTimeout(open, 1500); });
+    else open(); // odmah, bez čekanja
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
